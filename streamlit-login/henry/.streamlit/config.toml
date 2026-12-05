@@ -1,0 +1,13 @@
+[server]
+# Reload the app automatically when a file is saved.
+runOnSave = true
+
+[browser]
+gatherUsageStats = false
+
+# Uncomment to change the app's colors.
+# [theme]
+# primaryColor = "#4F46E5"
+# backgroundColor = "#FFFFFF"
+# secondaryBackgroundColor = "#EEF2FF"
+# textColor = "#1E1B4B"
