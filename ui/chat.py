@@ -12,8 +12,9 @@ from lib import bot, messaging
 
 def send(prompt: str, courses: pd.DataFrame) -> None:
     """Add your message and the bot's answer to the conversation."""
+    history = list(messaging.get_messages())
     messaging.add_message("user", prompt)
-    messaging.add_message("assistant", bot.reply(prompt, courses))
+    messaging.add_message("assistant", bot.reply(prompt, courses, history))
 
 
 def render(courses: pd.DataFrame) -> None:
