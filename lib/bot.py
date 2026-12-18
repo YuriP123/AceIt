@@ -30,7 +30,20 @@ SUGGESTIONS = [
 INTENT_KEYWORDS: dict[str, list[str]] = {
     "help": ["help", "what can you do"],
     "what_if": ["what if", "if i get", "if i got", "fail", "failing", "flunk"],
-    "need": ["need", "reach", "to get a"],
+    "need": [
+        "need",
+        "reach",
+        "to get a",
+        "how can i get",
+        "how do i get",
+        "how can i reach",
+        "how do i reach",
+        "finish with",
+        "end with",
+        "at the end",
+        "end of the semester",
+        "end semester",
+    ],
     "courses": ["in progress", "classes", "courses", "left"],
     "gpa": ["gpa", "average", "doing", "grades"],
 }
@@ -45,8 +58,20 @@ def detect_intent(prompt: str) -> str | None:
 
 
 def find_target_gpa(prompt: str) -> float | None:
-    match = re.search(r"\d+(?:\.\d+)?", prompt)
-    return float(match.group()) if match else None
+    matches = re.findall(r"\b\d+(?:\.\d+)?\b", prompt)
+    if not matches:
+        return None
+
+    # Prefer a GPA-looking decimal in the 0.0–4.0 range.
+    for text in reversed(matches):
+        value = float(text)
+        if "." in text and 0 <= value <= 4:
+            return value
+    for text in reversed(matches):
+        value = float(text)
+        if 0 <= value <= 4:
+            return value
+    return None
 
 
 def find_letter(prompt: str) -> str | None:

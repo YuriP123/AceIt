@@ -19,7 +19,7 @@ if "failed_attempts" not in st.session_state:
 _, middle, _ = st.columns([1, 1, 1])
 middle.image("assets/logo.png", width=150)
 
-st.title("Log in")
+st.title("Log in to Aceit!")
 
 locked = st.session_state.failed_attempts >= MAX_ATTEMPTS
 if locked:

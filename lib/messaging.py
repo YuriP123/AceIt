@@ -1,8 +1,8 @@
 """Chat messaging helpers.
 
 A conversation is a list of ``Message`` objects stored in session state
-(see ``lib/state.py``). This module adds messages and renders them with
-``st.chat_message``. The bot's answers come from ``lib/bot.py``.
+(see ``lib/state.py``). This module renders messages with ``st-chat-message``.
+The bot's answers come from ``lib/bot.py``.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Literal
 
-import streamlit as st
+from st_chat_message import message
 
 from lib import state
 
@@ -50,12 +50,9 @@ def clear_messages() -> None:
 # --- Displaying messages ----------------------------------------------------
 
 
-def render_message(message: Message) -> None:
+def render_message(msg: Message) -> None:
     """Draw one message in the chat window."""
-    with st.chat_message(message.role):
-        st.markdown(message.content)
-        # TODO(Task 5): optional polish, e.g. the time it was sent:
-        #   st.caption(message.sent_at.strftime("%H:%M"))
+    message(msg.content, is_user=msg.role == "user")
 
 
 def render_history() -> None:
