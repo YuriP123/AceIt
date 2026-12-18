@@ -1,5 +1,5 @@
 [project]
-name = "gpa-calculator"
+name = "Aceit"
 version = "0.1.0"
 description = "A GPA calculator with a chat bot, built during the VS Code lesson."
 readme = "README.md"

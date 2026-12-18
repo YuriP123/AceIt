@@ -1,4 +1,4 @@
-# 🎓 GPA Calculator
+# 🎓 Aceit! - Ace your exams with a plan!
 
 A Streamlit app with two parts:
 
@@ -26,19 +26,19 @@ You do **not** need to install Python. The setup script installs `uv`, which ins
 2. Accept the prompt to install the recommended extensions.
 3. Open a terminal (**Terminal → New Terminal**) and run setup once:
 
-   | macOS / Linux | Windows (PowerShell) |
-   | --- | --- |
+   | macOS / Linux        | Windows (PowerShell)                                         |
+   | -------------------- | ------------------------------------------------------------ |
    | `./scripts/setup.sh` | `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1` |
 
 4. Start the app:
 
-   | macOS / Linux | Windows (PowerShell) |
-   | --- | --- |
+   | macOS / Linux      | Windows (PowerShell)                                       |
+   | ------------------ | ---------------------------------------------------------- |
    | `./scripts/run.sh` | `powershell -ExecutionPolicy Bypass -File scripts\run.ps1` |
 
 5. Open <http://localhost:8501>. Stop the app with `Ctrl+C`.
 
-You can also run these from VS Code: **Terminal → Run Task…** → *Setup*, *Run app*, or *Run tests*.
+You can also run these from VS Code: **Terminal → Run Task…** → _Setup_, _Run app_, or _Run tests_.
 
 The app reloads every time you save a file.
 
@@ -115,16 +115,16 @@ messaging.render_history()              # draw all messages
 
 ## Debugging
 
-Press **F5** (or **Run → Start Debugging**) and pick *Debug Streamlit app*.
+Press **F5** (or **Run → Start Debugging**) and pick _Debug Streamlit app_.
 Set a breakpoint by clicking left of a line number, then send a message in the app.
 A good first breakpoint: the first line of `reply()` in `lib/bot.py`.
 
 ## Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
-| `uv: command not found` after setup | Close the terminal and open a new one. |
-| `permission denied: ./scripts/setup.sh` | Run `bash scripts/setup.sh` instead. |
-| `Port 8501 is already in use` | The app is already running. Use that tab, or stop it with `Ctrl+C` in its terminal. |
-| VS Code shows import errors | **Ctrl+Shift+P** → *Python: Select Interpreter* → choose the one in `.venv`. |
-| Codespace preview is blank | **Ports** tab → right-click 8501 → *Open in Browser*. |
+| Problem                                 | Fix                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------- |
+| `uv: command not found` after setup     | Close the terminal and open a new one.                                              |
+| `permission denied: ./scripts/setup.sh` | Run `bash scripts/setup.sh` instead.                                                |
+| `Port 8501 is already in use`           | The app is already running. Use that tab, or stop it with `Ctrl+C` in its terminal. |
+| VS Code shows import errors             | **Ctrl+Shift+P** → _Python: Select Interpreter_ → choose the one in `.venv`.        |
+| Codespace preview is blank              | **Ports** tab → right-click 8501 → _Open in Browser_.                               |

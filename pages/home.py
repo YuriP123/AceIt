@@ -23,7 +23,7 @@ if state.get(state.COURSES) is None:
 
 courses = state.get(state.COURSES)
 
-st.title("🎓 GPA Calculator")
+st.title("🎓 AceIt!")
 table_col, chat_col = st.columns([3, 2], gap="large")
 
 with table_col:
